@@ -1,33 +1,46 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+// import React from 'react';
+// import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+// import { IconSymbol } from '@/components/ui/icon-symbol';
+// import ModalScreen from '../modal';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// const Tab = createBottomTabNavigator();
+// export default function TabLayout() {
+
+//   return (
+
+//     <Tab.Navigator screenOptions={{ headerShown: false }}>
+//       <Tab.Screen name="DashBoard" component={ModalScreen} options={{
+//         title: 'Home',
+//         tabBarIcon: ({ color }) => <IconSymbol size={24} name="house.fill" color={color} />,
+//       }}
+//       />
+//     </Tab.Navigator>
+
+//   );
+// }
+
+
+import { router, Tabs } from "expo-router";
+import { IconSymbol } from "@/components/ui/icon-symbol";
+import { useEffect, useState } from "react";
+import { HapticTab } from "@/components/haptic-tab";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarButton: (props) => <HapticTab {...props} />,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol size={20} name="home.fill" color={color} />
+          ),
         }}
       />
     </Tabs>
