@@ -40,9 +40,9 @@ export default function Educational() {
                     <View className='flex-row mb-[7px]'>
                         <Image source={require("@/assets/images/lungs.png")} />
 
-                        <View className="flex-1 ml-[9px]">
-                            <Text className='text-[20px] font-medium mb-[1px]'>DISEASE NAME</Text>
-                            <Text className='text-[15px] text-[#716E6E] font-medium mb-[3px]'>DR. Name</Text>
+                        <View className="flex-1 ml-2 -mt-1">
+                            <Text className='text-[20px] font-medium'>DISEASE NAME</Text>
+                            <Text className='text-[15px] text-[#716E6E] font-medium mb-1'>DR. Name</Text>
 
                             <Text className='text-[10px] font-medium'>
                                 1998-23 this disease is found by DR.Name that Lung diseases are
@@ -77,7 +77,7 @@ export default function Educational() {
                     </View>
 
                     <View className='flex-row mb-[7px]'>
-                        <View className="flex-1 mt-2">
+                        <View className="flex-1">
                             {pollutionSources.map((item, index) => (
                                 <View key={index} className="flex-row mb-2">
                                     <Text className="mr-2">•</Text>

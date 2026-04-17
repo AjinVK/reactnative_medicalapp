@@ -32,7 +32,7 @@ export default function ProgressCard({
 
     //     return () => animatedValue.removeAllListeners();
     // }, [percentage]);
-    
+
     useEffect(() => {
         animatedValue.setValue(0);
 
@@ -52,8 +52,8 @@ export default function ProgressCard({
 
     return (
         <View
-            className="h-[115px] items-center justify-center bg-[white] rounded-lg"
-            style={{ elevation: 4, marginBottom: "100%" }}
+            className="py-7 shadow-md shadow-gray-500 border-[0.3px] border-gray-200 mb-[100%] items-center bg-[white] rounded-lg"
+        // style={{ elevation: 4, marginBottom: "100%" }}
         >
             <View className="flex-row items-center">
                 <View>

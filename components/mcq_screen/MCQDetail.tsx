@@ -79,12 +79,6 @@ export default function McqPage() {
         return () => subscription.remove();
     }, []);
 
-    // const formattedTime = reminderTime.toLocaleTimeString("en-US", {
-    //     hour: "numeric",
-    //     minute: "2-digit",
-    //     hour12: true,
-    // });
-
     const cards = [
         {
             id: "1",
@@ -114,7 +108,7 @@ export default function McqPage() {
         },
     ];
 
-    const renderCard = ({ item }: any) => {
+    const renderCard = ({ item, index }: any) => {
         const isDone = item.progress >= 1;
         const timeForCard = reminderTimes[item.id];
         const formattedTime = timeForCard
@@ -128,6 +122,7 @@ export default function McqPage() {
         return (
             <CommonCard
                 progress={item.progress}
+                index={index}  
                 progressContainerStyle={item.progressContainerStyle}
                 progressFillStyle={item.progressFillStyle}
                 IconLeft={item.IconLeft}
@@ -158,14 +153,12 @@ export default function McqPage() {
     };
 
     return (
-        <ThemedView>
-            <SafeAreaView edges={["top"]} className="mt-[10px]">
-                <View className="mb-5 px-4">
-                    <Pressable className="active:opacity-70" onPress={handleBack}>
-                        <IconSymbol name={"arrow-left.fill"} size={25} color={"black"} />
-                    </Pressable>
-                </View>
-            </SafeAreaView>
+        <SafeAreaView className="bg-white flex-1">
+            <View className="mb-5 px-4 mt-2.5">
+                <Pressable className="active:opacity-70" onPress={handleBack}>
+                    <IconSymbol name={"arrow-left.fill"} size={25} color={"black"} />
+                </Pressable>
+            </View>
 
             <View className="w-full h-[1px] bg-[#E4E4E45C] mb-3" />
 
@@ -226,34 +219,73 @@ export default function McqPage() {
                     }
                     mode="time"
                     display={Platform.OS === "ios" ? "spinner" : "default"}
-                    // onChange={(_, selectedTime) => {
+                    // onChange={async (_, selectedTime) => {
                     //     setShowPicker(false);
-                    //     if (selectedTime) {
-                    //         setReminderTime(selectedTime);
+
+                    //     if (selectedTime && selectedCardId) {
+
+                    //         setReminderTimes((prev) => ({
+                    //             ...prev,
+                    //             [selectedCardId]: selectedTime,
+                    //         }));
+                    //         const now = new Date();
+                    //         const scheduled = new Date();
+                    //         scheduled.setHours(selectedTime.getHours());
+                    //         scheduled.setMinutes(selectedTime.getMinutes());
+                    //         scheduled.setSeconds(0);
+
+                    //         if (scheduled <= now) {
+                    //             scheduled.setDate(scheduled.getDate() + 1);
+                    //         }
+
+                    //         const secondsUntilTrigger = Math.floor(
+                    //             (scheduled.getTime() - now.getTime()) / 1000
+                    //         );
+
+                    //         await Notifications.scheduleNotificationAsync({
+                    //             content: {
+                    //                 title: "Reminder ⏰",
+                    //                 body: "Time to complete your task!",
+                    //                 sound: true,
+                    //                 data: { cardId: selectedCardId },
+                    //             },
+                    //             trigger: {
+                    //                 type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+                    //                 seconds: secondsUntilTrigger,
+                    //                 repeats: false,
+                    //             },
+                    //         });
                     //     }
-                    // }}
+                    // }
                     onChange={async (_, selectedTime) => {
                         setShowPicker(false);
 
                         if (selectedTime && selectedCardId) {
+                            const now = new Date();
+
+                            // const scheduledDate = new Date();
+                            // scheduledDate.setHours(selectedTime.getHours());
+                            // scheduledDate.setMinutes(selectedTime.getMinutes());
+                            // scheduledDate.setSeconds(0);
+                            // scheduledDate.setMilliseconds(0);
+                            const scheduledDate = new Date(
+                                now.getFullYear(),
+                                now.getMonth(),
+                                now.getDate(),
+                                selectedTime.getHours(),
+                                selectedTime.getMinutes(),
+                                0,
+                                0
+                            );
+
+                            if (scheduledDate <= now) {
+                                scheduledDate.setDate(scheduledDate.getDate() + 1);
+                            }
 
                             setReminderTimes((prev) => ({
                                 ...prev,
                                 [selectedCardId]: selectedTime,
                             }));
-                            const now = new Date();
-                            const scheduled = new Date();
-                            scheduled.setHours(selectedTime.getHours());
-                            scheduled.setMinutes(selectedTime.getMinutes());
-                            scheduled.setSeconds(0);
-
-                            if (scheduled <= now) {
-                                scheduled.setDate(scheduled.getDate() + 1);
-                            }
-
-                            const secondsUntilTrigger = Math.floor(
-                                (scheduled.getTime() - now.getTime()) / 1000
-                            );
 
                             await Notifications.scheduleNotificationAsync({
                                 content: {
@@ -263,34 +295,15 @@ export default function McqPage() {
                                     data: { cardId: selectedCardId },
                                 },
                                 trigger: {
-                                    type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-                                    seconds: secondsUntilTrigger,
-                                    repeats: false,
+                                    type: Notifications.SchedulableTriggerInputTypes.DATE,
+                                    date: scheduledDate,
                                 },
                             });
-
-                            // const now = new Date();
-                            // const triggerSeconds =
-                            //     (selectedTime.getTime() - now.getTime()) / 1000;
-
-                            // if (triggerSeconds > 0) {
-                            //     await Notifications.scheduleNotificationAsync({
-                            //         content: {
-                            //             title: "Reminder ⏰",
-                            //             body: "Time to complete your task!",
-                            //             sound: true,
-                            //         },
-                            //         trigger: {
-                            //             type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-                            //             seconds: Math.floor(triggerSeconds),
-                            //             repeats: false,
-                            //         },
-                            //     });
                         }
-                    }
-                    }
+                    }}
+                // }
                 />
             )}
-        </ThemedView>
+        </SafeAreaView>
     );
 }

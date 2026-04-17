@@ -107,7 +107,8 @@ export default function Appointments({ rating, doctorName, role, }: AppointmentP
                                     </View>
                                 </View>
                                 <Pressable
-                                    className="w-[155px] h-[33px] bg-[#3BA8E7] rounded-3xl px-[10px] mt-[13px] items-center justify-center active:opacity-70"
+                                    className="px-14 py-2.5 bg-[#3BA8E7] rounded-3xl mt-[13px] items-center justify-center active:opacity-70"
+                                    // className="w-[155px] h-[33px] bg-[#3BA8E7] rounded-3xl px-[10px] mt-[13px] items-center justify-center active:opacity-70"
                                 >
                                     <Text className="text-[#fff] font-semibold text-[12px]">View profile</Text>
                                 </Pressable>
@@ -127,7 +128,7 @@ export default function Appointments({ rating, doctorName, role, }: AppointmentP
                                     </View>
                                 </View>
                                 <Pressable
-                                    className="h-[33px] w-[155px] bg-[#3BA8E7] rounded-3xl px-[10px] mt-[13px] items-center justify-center active:opacity-70"
+                                    className="px-14 py-2.5 bg-[#3BA8E7] rounded-3xl mt-[13px] items-center justify-center active:opacity-70"
                                 >
                                     <Text className="text-white font-semibold text-[12px]">Re-Schedule</Text>
                                 </Pressable>

@@ -5,7 +5,9 @@ const mcqStyle = StyleSheet.create({
         height: 6,
         width: "100%",
         backgroundColor: "#ECECEC",
-        borderRadius: 3,
+        // borderRadius: 3,
+        borderTopRightRadius: 7,
+        borderTopLeftRadius: 7,
         overflow: "hidden",
     },
     progressFill: {
@@ -16,7 +18,9 @@ const mcqStyle = StyleSheet.create({
         height: 6,
         width: "100%",
         backgroundColor: "#ECECEC",
-        borderRadius: 3,
+        // borderRadius: 3,
+        borderTopRightRadius: 7,
+        borderTopLeftRadius: 7,
         overflow: "hidden",
     },
     progressFillOne: {
