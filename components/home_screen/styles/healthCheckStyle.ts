@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 const healthCheckStyle = StyleSheet.create({
     title: {
         fontSize: 20,
-        fontWeight: 600,
+        fontWeight: "600",
         marginBottom: 15,
     },
     card: {
@@ -15,7 +15,7 @@ const healthCheckStyle = StyleSheet.create({
     },
     mcqText: {
         fontSize: 16,
-        fontWeight: 600,
+        fontWeight: "600",
     },
 });
 

@@ -2,8 +2,9 @@ import * as Yup from "yup";
 
 // Login Validation
 export const loginSchema = Yup.object().shape({
-    userName: Yup.string()
-        .required("Username is required"),
+    phone: Yup.string()
+        .required("Phone number is required")
+        .matches(/^[0-9]{10}$/, "Number must be 10 digits"),
 
     password: Yup.string()
         .required("Password is required"),

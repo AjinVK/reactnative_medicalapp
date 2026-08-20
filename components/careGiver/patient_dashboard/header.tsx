@@ -5,13 +5,17 @@ import { Avatar } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function PatientDashboardHeader() {
-    const { image, name } = useLocalSearchParams<{
+    const { image, name, id } = useLocalSearchParams<{
         image?: string;
         name?: string;
+        id?: string;
     }>();
 
     const patientHistory = () => {
-        router.push("/screen/PatientHistoryPage");
+        router.push({
+            pathname: "/screen/PatientHistoryPage",
+            params: { patientId: id }
+        });
     }
 
     return (
@@ -30,7 +34,7 @@ export default function PatientDashboardHeader() {
                     <Text className="text-[20px] font-semibold">{name ?? "Patient Name"}</Text>
 
                     <TouchableOpacity onPress={patientHistory}>
-                        <IconSymbol name={"history.fill"} color={"black"} size={26} />
+                        <IconSymbol name="clock.arrow.circlepath" color={"black"} size={26} />
                     </TouchableOpacity>
                 </View>
             </View>

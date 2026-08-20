@@ -3,12 +3,18 @@ import { StyleSheet } from "react-native";
 const notificationStyle = StyleSheet.create({
     card: {
         borderRadius: 9,
+        // iOS shadow
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 6,
+        // Android
         elevation: 3,
         marginBottom: 20,
     },
     title: {
         fontSize: 20,
-        fontWeight: 600,
+        fontWeight: "600",
         color: "#000",
         marginBottom: 7,
     },
@@ -35,7 +41,8 @@ const notificationStyle = StyleSheet.create({
     //     fontSize: 13,
     // },
     alertButton: {
-        flex: 1,
+        // flex: 1,
+        width: "100%",
         height: 28,
         backgroundColor: "#fff",
         borderRightWidth: 1,
@@ -63,7 +70,8 @@ const notificationStyle = StyleSheet.create({
         marginTop: -10,
     },
     medicationButton: {
-        flex: 1,
+        // flex: 1,
+        width: "100%",
         height: 28,
         backgroundColor: "#fff",
         borderLeftWidth: 1,

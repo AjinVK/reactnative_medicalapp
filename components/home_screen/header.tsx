@@ -126,7 +126,7 @@
 //                         </ThemedView>
 
 //                         <TouchableOpacity onPress={onSubmit}>
-//                             <IconSymbol size={27} name="history.fill" color={iconColor} />
+//                             <IconSymbol size={27} name="clock.arrow.circlepath" color={iconColor} />
 //                         </TouchableOpacity>
 //                     </ThemedView>
 //                 </ThemedView>
@@ -142,18 +142,39 @@ import {
     StatusBar,
     TouchableOpacity,
     useColorScheme,
-    View
+    View,
+    Alert
 } from "react-native";
 import { Avatar } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ThemedView } from "../themed-view";
 import { IconSymbol } from "../ui/icon-symbol";
 import { Weather } from "./Weather";
+import AuthService from "@/app/services/authService";
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function Header() {
     const scheme = useColorScheme();
     const [imageUri, setImageUri] = useState<string | null>(null);
     const iconColor = useThemeColor({ light: "#11181C", dark: "#11181C" }, "text");
+
+    const handleLogout = () => {
+        Alert.alert(
+            "Logout",
+            "Are you sure you want to logout?",
+            [
+                { text: "Cancel", style: "cancel" },
+                {
+                    text: "Logout",
+                    style: "destructive",
+                    onPress: async () => {
+                        await AuthService.logout();
+                        router.replace("/(auth)/login");
+                    }
+                }
+            ]
+        );
+    };
 
     return (
         <View className="px-4">
@@ -163,7 +184,7 @@ export default function Header() {
             />
             <SafeAreaView edges={["top"]}>
                 <ThemedView className="flex-row items-center justify-between mt-2.5 mb-5">
-                    <TouchableOpacity>
+                     {/* <TouchableOpacity>
                         <Avatar.Image
                             size={40}
                             source={{
@@ -172,7 +193,10 @@ export default function Header() {
                                     "https://cdn-icons-png.flaticon.com/512/149/149071.png",
                             }}
                             style={{ backgroundColor: "#3b82f6" }}
-                        />
+                        /> */}
+                    <TouchableOpacity onPress={handleLogout}>
+                        {/* <IconSymbol size={26} name="logout" color="#ef4444" /> */}
+                        <MaterialCommunityIcons name="logout" size={26} color="#ef4444" />
                     </TouchableOpacity>
 
                     <ThemedView className="flex-row items-center">
@@ -181,7 +205,7 @@ export default function Header() {
                         <TouchableOpacity
                             onPress={() => router.push("/screen/PatientHistoryPage")}
                         >
-                            <IconSymbol size={27} name="history.fill" color={iconColor} />
+                            <IconSymbol size={27} name="clock.arrow.circlepath" color={iconColor} />
                         </TouchableOpacity>
                     </ThemedView>
                 </ThemedView>
@@ -435,7 +459,7 @@ export default function Header() {
 //                         </ThemedView>
 
 //                         <TouchableOpacity onPress={() => router.push("/screen/PatientHistoryPage")}>
-//                             <IconSymbol size={27} name="history.fill" color={iconColor} />
+//                             <IconSymbol size={27} name="clock.arrow.circlepath" color={iconColor} />
 //                         </TouchableOpacity>
 //                     </ThemedView>
 //                 </ThemedView>

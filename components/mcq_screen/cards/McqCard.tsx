@@ -144,13 +144,14 @@ const CommonCard = ({
 
     useEffect(() => {
         const delay = index * 150;
-        progressAnim.setValue(0);
+        // Don't reset to 0 if it's already animating or we just want it to fill up from its current position
+        // progressAnim.setValue(0); // Removing this makes it smoothly animate from the old value to the new one!
 
         Animated.parallel([
             Animated.timing(progressAnim, {
                 toValue: progress,
                 duration: 900,
-                delay,
+                delay: index === 0 ? 0 : delay, // if progress changes, we might want no delay or original delay
                 easing: Easing.out(Easing.cubic), 
                 useNativeDriver: false, 
             }),
@@ -170,7 +171,7 @@ const CommonCard = ({
                 useNativeDriver: true,
             }),
         ]).start();
-    }, []);
+    }, [progress]);
     // useEffect(() => {
     //     const delay = index * 200;
 
@@ -204,9 +205,21 @@ const CommonCard = ({
     });
     return (
         <View
-            className="w-[177px] h-[206px] rounded-[9px] shadow-md shadow-gray-500 overflow-hidden bg-white"
+            style={{
+                width: 177,
+                height: 206,
+                borderRadius: 9,
+                backgroundColor: "white",
+                elevation: 4,         // Android shadow
+                shadowColor: "#000",  // iOS shadow
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.12,
+                shadowRadius: 6,
+            }}
         >
-            <Pressable className="flex-1 active:opacity-70" onPress={onCardPress}>
+            {/* Inner view clips content to rounded corners without clipping the outer shadow */}
+            <View style={{ flex: 1, borderRadius: 9, overflow: "hidden" }}>
+                <Pressable className="flex-1 active:opacity-70" onPress={onCardPress}>
 
                 <View style={progressContainerStyle}>
                     <Animated.View
@@ -263,6 +276,7 @@ const CommonCard = ({
                     </TouchableOpacity>
                 </View>
             </Pressable>
+            </View>
         </View>
     );
 };

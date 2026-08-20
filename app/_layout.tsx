@@ -20,16 +20,16 @@
 //   );
 // }
 
-import { Stack } from "expo-router";
-import "react-native-reanimated";
 import "@/global.css";
+import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import "react-native-reanimated";
 import Toast from "react-native-toast-message";
 
-import { useEffect } from "react";
-import { Platform, Alert } from "react-native";
-import * as Notifications from "expo-notifications";
 import * as Location from "expo-location";
+import * as Notifications from "expo-notifications";
+import { useEffect } from "react";
+import { Alert, Platform } from "react-native";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({

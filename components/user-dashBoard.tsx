@@ -13,7 +13,7 @@ export default function ClientDashBoard() {
     const sections = [
         { key: "header", component: <Header /> },
         { key: "notification", component: <Notification /> },
-        { key: "appointments", component: <Appointments rating={"3.8"} doctorName={"Dr. Strange"} role={"Pulmonologist Specialist"} /> },
+        { key: "appointments", component: <Appointments /> },
         { key: "healthCheck", component: <HealthCheck /> },
         { key: "chart", component: <Chart /> },
         { key: "educationalDetails", component: <EducationDetails /> },

@@ -4,57 +4,36 @@ const educationalStyle = StyleSheet.create({
     title: {
         fontSize: 20,
         fontWeight: "600",
-        marginBottom: 20,
+        marginBottom: 16,
     },
-    row: {
+    progressHeader: {
         flexDirection: "row",
-        alignItems: "flex-start",
-        width: "100%",
         justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 8,
+    },
+    stepCounter: {
+        fontSize: 13,
+        fontWeight: "500",
+        color: "#6B7280",
+    },
+    stepPercent: {
+        fontSize: 13,
+        fontWeight: "700",
+        color: "#0FC24B",
+    },
+    trackBar: {
+        width: "100%",
+        height: 8,
+        backgroundColor: "#E5E7EB",
+        borderRadius: 100,
+        overflow: "hidden",
         marginBottom: 20,
     },
-    stepContainer: {
-        alignItems: "center",
-        flex: 1, 
-        minWidth: 60, 
-    },
-    progressRow: {
-        flexDirection: "row",
-        alignItems: "center",
-        width: "100%",
-        justifyContent: "center",
-        position: "relative", 
-    },
-    circle: {
-        width: 34,
-        height: 34,
-        borderRadius: 17,
-        justifyContent: "center",
-        alignItems: "center",
-        zIndex: 2,
-    },
-    line: {
-        position: "absolute", 
-        height: 3,
-        borderRadius: 2,
-        top: 16, 
-        left: "50%", 
-        right: "-50%", 
-        backgroundColor: "#E5E7EB", 
-    },
-    activeLine: {
+    fillBar: {
+        height: "100%",
         backgroundColor: "#0FC24B",
-    },
-    stepLabel: {
-        marginTop: 8, 
-        fontSize: 10,
-        fontWeight: "500",
-        textAlign: "center",
-        width: 60, 
-    },
-    stepNumber: {
-        fontWeight: "700",
-        fontSize: 14,
+        borderRadius: 100,
     },
 });
 

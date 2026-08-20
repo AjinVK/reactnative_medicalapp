@@ -52,7 +52,16 @@ export default function ProgressCard({
 
     return (
         <View
-            className="py-7 shadow-md shadow-gray-500 border-[0.3px] border-gray-200 mb-[100%] items-center bg-[white] rounded-lg"
+            className="py-7 border-[0.3px] border-gray-200 mb-[100%] items-center bg-white rounded-lg"
+            style={{
+                // Android
+                elevation: 4,
+                // iOS
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.12,
+                shadowRadius: 6,
+            }}
         // style={{ elevation: 4, marginBottom: "100%" }}
         >
             <View className="flex-row items-center">

@@ -9,7 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.phraim.ryn",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show local weather information.",
+        "LSApplicationQueriesSchemes": [
+          "tel"
+        ],
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "permissions": [
@@ -25,7 +36,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.ajin_v.medical_app",
+      "package": "com.ajinv.medicalapp",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -62,6 +73,7 @@
       ],
       "expo-secure-store",
       "expo-web-browser",
+      "expo-notifications",
       [
         "expo-build-properties",
         {

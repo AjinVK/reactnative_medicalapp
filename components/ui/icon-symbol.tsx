@@ -1,14 +1,14 @@
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import AntDesign from '@expo/vector-icons/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import Fontisto from '@expo/vector-icons/Fontisto';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { SymbolWeight } from 'expo-symbols';
 import { ComponentProps } from 'react';
 import { OpaqueColorValue, View, type StyleProp, type TextStyle } from 'react-native';
-import Fontisto from '@expo/vector-icons/Fontisto';
-import AntDesign from '@expo/vector-icons/AntDesign';
 
 type MaterialIconName = ComponentProps<typeof MaterialIcons>["name"];
 type MaterialCommunityIconName = ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -27,8 +27,8 @@ type IconEntry = {
 };
 
 const MAPPING: Record<string, IconEntry> = {
-  "history.fill": { lib: "materialCommunity", name: "history" },
-  "clock.outline": { lib: "materialCommunity", name: "clock-time-four-outline" },
+  "clock.arrow.circlepath": { lib: "materialCommunity", name: "history" },
+  "clock": { lib: "materialCommunity", name: "clock-time-four-outline" },
   "bell.fill": { lib: "materialCommunity", name: "bell-ring" },
   "dots.fill": { lib: "materialCommunity", name: "dots-horizontal" },
   "human-height.fill": { lib: "materialCommunity", name: "human-male-height" },
@@ -40,12 +40,12 @@ const MAPPING: Record<string, IconEntry> = {
   "arrow-forward.outline": { lib: "ionicons", name: "arrow-forward-circle-outline" },
   "home.fill": { lib: "ionicons", name: "home" },
 
-  "phone.outline": { lib: "feather", name: "phone" },
+  "phone": { lib: "feather", name: "phone" },
   "arrow-right.fill": { lib: "feather", name: "arrow-right" },
   "arrow-left.fill": { lib: "feather", name: "arrow-left" },
   "phone-call.outline": { lib: "feather", name: "phone-call" },
 
-  "check.fill": { lib: "material", name: "check" },
+  "checkmark": { lib: "material", name: "check" },
 
   "plus-circle.outline": { lib: "fontAwesome6", name: "circle-plus" },
   "location.fill": { lib: "fontAwesome6", name: "location-dot" },
@@ -60,6 +60,7 @@ const MAPPING: Record<string, IconEntry> = {
 
   'house.fill': { lib: "material", name: "home" },
   'paperplane.fill': { lib: "material", name: "send" },
+  "logout": { lib: "materialCommunity", name: "logout" },
   // 'chevron.left.forwardslash.chevron.right': { lib: "material", name: "code" },
   // 'chevron.right': { lib: "material", name: "chevron-right" },
 };

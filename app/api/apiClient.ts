@@ -1,4 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
+import Toast from "react-native-toast-message";
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -44,6 +46,25 @@ export async function fetchAPI<T>(
     const response = await fetch(endpoint, fetchOptions);
 
     if (!response.ok) {
+        if (response.status === 401) {
+            // Token expired or invalid
+            await AsyncStorage.removeItem("token");
+            await AsyncStorage.removeItem("auth_token");
+            await AsyncStorage.removeItem("user_id");
+            await AsyncStorage.removeItem("userId");
+            await AsyncStorage.removeItem("patient_id");
+            await AsyncStorage.removeItem("user_role");
+            
+            Toast.show({
+                type: 'error',
+                text1: 'Session Expired',
+                text2: 'Please log in again.',
+                position: 'top',
+            });
+
+            router.replace("/(auth)/login");
+        }
+
         const errorText = await response.text();
         throw new Error(
             `HTTP error! Status: ${response.status}, Message: ${errorText}`

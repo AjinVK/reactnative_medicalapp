@@ -1,6 +1,7 @@
 import PersonIcon from "@/assets/login/login-person.svg";
 import { Feather, Octicons } from "@expo/vector-icons";
 import { yupResolver } from "@hookform/resolvers/yup";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -10,12 +11,11 @@ import {
 } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { SafeAreaView } from "react-native-safe-area-context";
-import FloatingInput from "../../components/form/FloatingInput";
-import { loginSchema } from "../utils/validation";
 import Toast from "react-native-toast-message";
+import FloatingInput from "../../components/form/FloatingInput";
 import apiResponseMessages from "../api/apiResponseMessages";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import AuthService from "../services/authService";
+import { loginSchema } from "../utils/validation";
 
 const { width } = Dimensions.get("window");
 
@@ -28,19 +28,37 @@ const LoginScreen = () => {
   const onSubmit = async (data: any) => {
     try {
       const response: any = await AuthService.login(data);
-      console.log("response:", response);
+      // console.log("response:", response);
 
       if (response?.statusCode == apiResponseMessages.apiStatuscode.success) {
 
         const token = response?.data?.token;
-        const userId = response.data.user._id;
-        console.log("User ID:", userId);
+        const userId = response.data.user.user_id || response.data.user._id;
+        let userRole = response.data.user.role || response.data.user.user_role || response.data.user.userRole;
+
+        // Fallback for current "Patient" user if role is missing in DB
+        if (!userRole && response.data.user.first_name.toLowerCase() === 'patient') {
+          userRole = 'patient';
+        }
+        // console.log("User ID:", userId);
+        // console.log("User Role:", userRole);
+
+        // Role Validation for Patient Login Screen
+        if (userRole !== "patient") {
+          Toast.show({
+            type: apiResponseMessages.tostTypes.error,
+            text1: "Invalid patient credentials",
+            position: "top",
+          });
+          return;
+        }
 
         await AsyncStorage.setItem("userId", userId);
+        await AsyncStorage.setItem("user_role", userRole);
 
         if (token) {
           await AsyncStorage.setItem("token", token);
-          console.log("✅ Token stored successfully:", token);
+          // console.log("✅ Token stored successfully:", token);
         } else {
           console.warn("⚠️ No token found in response — skipping save");
         }
@@ -51,25 +69,35 @@ const LoginScreen = () => {
         });
         router.replace("/(tabs)");
         reset();
-      }
-      else {
+      } else {
+        let errorMsg = response.message;
+        if (typeof errorMsg === 'object' && errorMsg !== null) {
+          errorMsg = errorMsg.message || "Login failed";
+        }
         Toast.show({
           type: apiResponseMessages.tostTypes.error,
-          text1: response.message,
+          text1: typeof errorMsg === 'string' ? errorMsg : "Login failed",
           position: "top",
         });
       }
     } catch (error) {
+      let displayMessage = "An unexpected error occurred";
       if (error instanceof Error) {
+        displayMessage = error.message;
+        try {
+          const match = displayMessage.match(/Message: (.*)/);
+          if (match && match[1]) {
+            const parsed = JSON.parse(match[1]);
+            displayMessage = parsed.message || parsed.error || displayMessage;
+          }
+        } catch (e) { }
+        console.log("Error:", displayMessage);
       } else {
         console.log("Unknown error:", JSON.stringify(error, null, 2));
       }
-      console.error("Registration Error:", error);
-      console.log("🧭 Error message:", (error as Error).message);
-      console.log("🛠️ Full error object:", JSON.stringify(error, null, 2));
       Toast.show({
         type: apiResponseMessages.tostTypes.error,
-        text1: (error as Error).message,
+        text1: displayMessage,
         position: "top",
       });
     }
@@ -104,16 +132,16 @@ const LoginScreen = () => {
               <Text className="text-[26px] font-medium mt-[25px] mb-[25px]">Login</Text>
 
               <FloatingInput
-                name="userName"
+                name="phone"
                 control={control}
-                label="User Name"
+                label="Phone Number"
                 icon={<PersonIcon />}
+                keyboardType="phone-pad"
                 labelStyle={{
                   fontWeight: "700",
                   letterSpacing: 2,
                   color: "#000",
                 }}
-              // autoCapitalize="none"
               />
 
               <FloatingInput
@@ -144,9 +172,9 @@ const LoginScreen = () => {
                   </TouchableOpacity>
                   <Text className="text-[10px] font-semibold tracking-wide">Remember me</Text>
                 </View>
-                <TouchableOpacity onPress={() => router.push("/(auth)/forgot_password/ForgotPassword")}>
+                {/* <TouchableOpacity onPress={() => router.push("/(auth)/forgot_password/ForgotPassword")}>
                   <Text className="text-[10px] font-semibold tracking-wide">Forgot password?</Text>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
               </View>
 
               <Pressable
@@ -156,14 +184,14 @@ const LoginScreen = () => {
                 <Text className="text-[20px] text-[#fff] font-semibold tracking-widest">Login</Text>
               </Pressable>
 
-              <Text className="text-[15px] font-normal mb-[12px]">(Or)</Text>
+              {/* <Text className="text-[15px] font-normal mb-[12px]">(Or)</Text>
 
               <Pressable
                 onPress={() => router.push("/(auth)/register")}
                 className="w-full h-[40px] mb-[20px] items-center justify-center rounded-[18px] bg-[#3979F2] active:opacity-70"
               >
                 <Text className="text-[15px] text-[#fff] font-semibold tracking-widest">Create an account</Text>
-              </Pressable>
+              </Pressable> */}
             </View>
           </View>
         </KeyboardAwareScrollView>

@@ -74,21 +74,27 @@
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { useState } from "react";
-import { Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, View } from "react-native";
 import educationalStyle from "./styles/educationalStyle";
 
 export default function EducationDetails() {
     const [step, setStep] = useState(1);
     const totalSteps = 5;
+    const progressAnim = useRef(new Animated.Value(step / totalSteps)).current;
 
-    const stepTitles = [
-        "Step 1",
-        "Step 2",
-        "Step 3",
-        "Step 4",
-        "Step 5",
-    ];
+    useEffect(() => {
+        Animated.timing(progressAnim, {
+            toValue: step / totalSteps,
+            duration: 400,
+            useNativeDriver: false,
+        }).start();
+    }, [step]);
+
+    const progressWidth = progressAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: ["0%", "100%"],
+    });
 
     return (
         <ThemedView style={{ paddingHorizontal: 16 }}>
@@ -96,56 +102,19 @@ export default function EducationDetails() {
                 Educational details
             </ThemedText>
 
-            <View style={educationalStyle.row}>
-                {Array.from({ length: totalSteps }).map((_, index) => {
-                    const stepNumber = index + 1;
-                    const isActive = stepNumber <= step;
-                    const isLineActive = stepNumber < step;
-                    const isCurrentStep = stepNumber === step;
+            {/* <View style={educationalStyle.progressHeader}>
+                <ThemedText style={educationalStyle.stepCounter}>
+                    Step {step} of {totalSteps}
+                </ThemedText>
+                <ThemedText style={educationalStyle.stepPercent}>
+                    {Math.round((step / totalSteps) * 100)}%
+                </ThemedText>
+            </View> */}
 
-                    return (
-                        <View key={stepNumber} style={educationalStyle.stepContainer}>
-                            <View style={educationalStyle.progressRow}>
-                                <View
-                                    style={[
-                                        educationalStyle.circle,
-                                        { backgroundColor: isActive ? "#0FC24B" : "#E5E7EB",
-                                            borderWidth: isCurrentStep ? 2 : 0,
-                                            borderColor: isCurrentStep ? "#0FC24B" : "transparent", },
-                                    ]}
-                                >
-                                    <Text
-                                        style={[
-                                            educationalStyle.stepNumber,
-                                            { color: isActive ? "#fff" : "#9CA3AF" },
-                                        ]}
-                                    >
-                                        {stepNumber}
-                                    </Text>
-                                </View>
-                               
-                                {stepNumber !== totalSteps && (
-                                    <View
-                                        style={[
-                                            educationalStyle.line,
-                                            isLineActive && educationalStyle.activeLine,
-                                        ]}
-                                    />
-                                )}
-                            </View>
-
-                            <Text
-                                style={[
-                                    educationalStyle.stepLabel,
-                                    { color: isActive ? "#0FC24B" : "#94A3B8",
-                                        fontWeight: isCurrentStep ? "700" : "500" },
-                                ]}
-                            >
-                                {stepTitles[index]}
-                            </Text>
-                        </View>
-                    );
-                })}
+            <View style={educationalStyle.trackBar}>
+                <Animated.View
+                    style={[educationalStyle.fillBar, { width: progressWidth }]}
+                />
             </View>
         </ThemedView>
     );
