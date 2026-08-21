@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
+    Platform,
     Pressable,
     StyleSheet,
     Text,
@@ -22,6 +23,9 @@ export default function Educational() {
     const [loadError, setLoadError] = useState<string | null>(null);
     const [totalPages, setTotalPages] = useState<number | null>(null);
     const [currentPage, setCurrentPage] = useState<number>(1);
+    const [pdfUri, setPdfUri] = useState<string | null>(null);
+
+    const isIOS = Platform.OS === 'ios';
 
     useEffect(() => {
         let isMounted = true;
@@ -36,7 +40,15 @@ export default function Educational() {
                 const uri = asset.localUri || asset.uri;
                 if (!uri) throw new Error('Could not resolve PDF asset.');
 
-                // 2. Read PDF as base64 string
+                // ── iOS: let WKWebView render the PDF natively (robust,
+                //    offline, memory-safe). ──
+                if (isIOS) {
+                    if (!isMounted) return;
+                    setPdfUri(uri);
+                    return;
+                }
+
+                // 2. Android: read PDF as base64 string for PDF.js
                 const base64Data = await FileSystem.readAsStringAsync(uri, {
                     encoding: FileSystem.EncodingType.Base64,
                 });
@@ -216,7 +228,18 @@ export default function Educational() {
                     </View>
                 )}
 
-                {htmlContent && (
+                {pdfUri && (
+                    <WebView
+                        originWhitelist={['*']}
+                        source={{ uri: pdfUri }}
+                        style={styles.webview}
+                        javaScriptEnabled={false}
+                        scalesPageToFit={true}
+                        showsVerticalScrollIndicator={false}
+                    />
+                )}
+
+                {htmlContent && !pdfUri && (
                     <WebView
                         originWhitelist={['*']}
                         source={{ html: htmlContent }}
