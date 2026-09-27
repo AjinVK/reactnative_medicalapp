@@ -56,14 +56,14 @@ const PatientHistoryService = {
         if (!id) throw new Error("Patient ID is required.");
 
         const url = `${API_ENDPOINTS.GET_PATIENTS_HISTORY_BY_ID}/${id}`;
-        console.log("Fetching patient history URL:", url);
+        // console.log("Fetching patient history URL:", url);
 
         const response = await fetchAPI<PatientHistoryResponse>(url, {
             method: "GET",
             token,
         });
 
-        console.log("Patient history response:", JSON.stringify(response, null, 2));
+        // console.log("Patient history response:", JSON.stringify(response, null, 2));
 
         return response;
     },

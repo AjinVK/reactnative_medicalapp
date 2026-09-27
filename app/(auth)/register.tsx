@@ -73,9 +73,9 @@ const SignUpScreen = () => {
                         displayMessage = parsed.message || parsed.error || displayMessage;
                     }
                 } catch (e) { }
-                console.log("Error:", displayMessage);
+                // console.log("Error:", displayMessage);
             } else {
-                console.log("Unknown error:", JSON.stringify(error, null, 2));
+                // console.log("Unknown error:", JSON.stringify(error, null, 2));
             }
             Toast.show({
                 type: apiResponseMessages.tostTypes.error,

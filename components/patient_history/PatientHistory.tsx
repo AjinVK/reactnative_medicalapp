@@ -38,7 +38,7 @@ const PatientHistory = () => {
 
                 const targetId = paramId || storedPatientId;
 
-                console.log("PatientHistory - Target ID:", targetId);
+                // console.log("PatientHistory - Target ID:", targetId);
 
                 if (!targetId) {
                     console.error("No patient ID found");
@@ -71,15 +71,15 @@ const PatientHistory = () => {
 
     const fetchPatientHistory = async (patientId: string) => {
         try {
-            console.log("Fetching history for:", patientId);
+            // console.log("Fetching history for:", patientId);
 
             const response =
                 await PatientHistoryService.getPatientHistoryById(patientId);
 
-            console.log(
-                "PatientHistory Response:",
-                JSON.stringify(response, null, 2)
-            );
+            // console.log(
+            //     "PatientHistory Response:",
+            //     JSON.stringify(response, null, 2)
+            // );
 
             if (response.success && response.data) {
                 const mappedData: TimelineItem[] = response.data.map(
@@ -90,8 +90,8 @@ const PatientHistory = () => {
                             parsedDetails = item.details
                                 ? JSON.parse(item.details)
                                 : {};
-                        } catch (error) {
-                            console.log("Details parse error:", error);
+                        } catch {
+                            // console.log("Details parse error");
                         }
 
                         return {
@@ -139,10 +139,10 @@ const PatientHistory = () => {
                     }
                 );
 
-                console.log(
-                    "Mapped History:",
-                    JSON.stringify(mappedData, null, 2)
-                );
+                // console.log(
+                //     "Mapped History:",
+                //     JSON.stringify(mappedData, null, 2)
+                // );
 
                 setHistory(mappedData);
             }

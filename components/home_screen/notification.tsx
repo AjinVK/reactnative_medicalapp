@@ -28,7 +28,7 @@ export default function Notification() {
             setLoading(true);
             const patientId = await AsyncStorage.getItem("patient_id");
             if (!patientId) {
-                console.log("No patient_id found");
+                // console.log("No patient_id found");
                 setLoading(false);
                 return;
             }

@@ -50,6 +50,7 @@ const LoginScreen = () => {
             text1: "Invalid patient credentials",
             position: "top",
           });
+          reset();
           return;
         }
 
@@ -79,6 +80,7 @@ const LoginScreen = () => {
           text1: typeof errorMsg === 'string' ? errorMsg : "Login failed",
           position: "top",
         });
+        reset();
       }
     } catch (error) {
       let displayMessage = "An unexpected error occurred";
@@ -91,15 +93,16 @@ const LoginScreen = () => {
             displayMessage = parsed.message || parsed.error || displayMessage;
           }
         } catch (e) { }
-        console.log("Error:", displayMessage);
+        // console.log("Error:", displayMessage);
       } else {
-        console.log("Unknown error:", JSON.stringify(error, null, 2));
+        // console.log("Unknown error:", JSON.stringify(error, null, 2));
       }
       Toast.show({
         type: apiResponseMessages.tostTypes.error,
         text1: displayMessage,
         position: "top",
       });
+      reset();
     }
   };
 

@@ -46,7 +46,12 @@ export async function fetchAPI<T>(
     const response = await fetch(endpoint, fetchOptions);
 
     if (!response.ok) {
-        if (response.status === 401) {
+        // A 401 on an auth route (login/register) just means "wrong credentials",
+        // not an expired session. Clearing storage and redirecting there would
+        // replace the current screen, so it is skipped.
+        const isAuthRoute = /\/auth\/(login|register)/.test(endpoint);
+
+        if (response.status === 401 && !isAuthRoute) {
             // Token expired or invalid
             await AsyncStorage.removeItem("token");
             await AsyncStorage.removeItem("auth_token");

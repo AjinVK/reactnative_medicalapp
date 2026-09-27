@@ -14,7 +14,7 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show local weather information.",
         "LSApplicationQueriesSchemes": [
-          "tel"
+          "tel","telprompt"
         ],
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {

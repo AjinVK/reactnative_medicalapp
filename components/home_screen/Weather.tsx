@@ -28,7 +28,7 @@ const weatherIcons: Record<string, any> = {
 
 const log = (...args: any[]) => {
     if (__DEV__) {
-        console.log("🌦️ WEATHER:", ...args);
+        // console.log("🌦️ WEATHER:", ...args);
     }
 };
 

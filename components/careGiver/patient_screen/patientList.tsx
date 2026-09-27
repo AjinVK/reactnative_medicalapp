@@ -49,11 +49,11 @@ export default function PatientList() {
     };
 
     const handleDebounce = async (text: string) => {
-        console.log("Search:", text);
+        // console.log("Search:", text);
     };
 
     const handlePress = (item: Patient) => {
-        console.log("Pressed:", item);
+        // console.log("Pressed:", item);
         router.push({
             pathname: "/screen/PatientDashboardPage",
             params: {

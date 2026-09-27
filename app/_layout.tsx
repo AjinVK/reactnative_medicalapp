@@ -73,8 +73,8 @@ export default function RootLayout() {
           );
         }
 
-      } catch (error) {
-        console.log("Permission error:", error);
+      } catch {
+        // console.log("Permission error");
       }
     };
 

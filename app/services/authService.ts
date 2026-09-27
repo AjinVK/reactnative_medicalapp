@@ -39,7 +39,7 @@ interface AuthResponse {
 
 const AuthService = {
   async login(payload: LoginPayload): Promise<AuthResponse> {
-    console.log("Sending LOGIN request:", payload);
+    // console.log("Sending LOGIN request:", payload);
 
     // const userName = payload.userName.trim();
     // const firstName = userName.split(' ')[0];
@@ -61,13 +61,13 @@ const AuthService = {
         app_type: "patient",
       },
     });
-    console.log("PATIENT LOGIN response:", JSON.stringify(response, null, 2));
+    // console.log("PATIENT LOGIN response:", JSON.stringify(response, null, 2));
 
     // if (response?.token) {
     //     await AsyncStorage.setItem(TOKEN_KEY, response.token);
     // }
 
-    console.log("LOGIN response:", response);
+    // console.log("LOGIN response:", response);
 
     const token = response?.data?.token;
     // const userId = response?.data?.user?._id;
@@ -81,10 +81,10 @@ const AuthService = {
       await AsyncStorage.setItem("patient_id", patientId);
       await AsyncStorage.setItem("user_role", "patient");
 
-      console.log("✅ Patient login success");
-      console.log("✅ Token stored:", token);
-      console.log("✅ User ID stored:", userId);
-      console.log("✅ Patient ID stored:", patientId);
+      // console.log("✅ Patient login success");
+      // console.log("✅ Token stored:", token);
+      // console.log("✅ User ID stored:", userId);
+      // console.log("✅ Patient ID stored:", patientId);
     } else {
       console.error("❌ Token or User ID missing in login response");
     }
@@ -94,8 +94,8 @@ const AuthService = {
 
   async register(payload: RegisterPayload): Promise<AuthResponse> {
 
-    console.log("Sending REGISTER request:", payload);
-    console.log("Register endpoint:", API_ENDPOINTS.REGISTER);
+    // console.log("Sending REGISTER request:", payload);
+    // console.log("Register endpoint:", API_ENDPOINTS.REGISTER);
 
     const transformedPayload = {
       first_name: payload.firstName,
@@ -110,7 +110,7 @@ const AuthService = {
       body: transformedPayload,
     });
 
-    console.log("✅ [AuthService] REGISTER response:", JSON.stringify(response, null, 2));
+    // console.log("✅ [AuthService] REGISTER response:", JSON.stringify(response, null, 2));
     return response;
   },
 
